@@ -210,5 +210,23 @@
   </div>
 
   <script src="https://messaging.us-1.poly.ai/widget/Z29UxC0HfFnz3oGi5PvX7Pc0b5uf50f_8PKnf90NmWE.js"></script>
+  <script>
+  (function () {
+    var want = { position: 'fixed', right: '20px', bottom: '20px', left: 'auto', top: 'auto' };
+    function pin() {
+      var f = document.getElementById('poly-ai-chat');
+      if (!f) return;
+      for (var k in want) {
+        if (f.style.getPropertyValue(k) !== want[k]) {
+          f.style.setProperty(k, want[k], 'important');
+        }
+      }
+    }
+    new MutationObserver(pin).observe(document.documentElement, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['style']
+    });
+    pin();
+  })();
+</script>
 </body>
 </html>
